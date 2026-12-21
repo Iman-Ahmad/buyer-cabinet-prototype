@@ -1,0 +1,40 @@
+:root{--bg:#eef1f3;--card:#fff;--ink:#12212b;--mute:#5a6b77;--line:#d5dce1;--acc:#1f5fbf;--accbg:#e4eefb;--ok:#1b7a4b;--okbg:#e2f3ea;--warn:#8a5a00;--warnbg:#fdf1d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171d;--card:#17232c;--ink:#e6edf2;--mute:#97a8b4;--line:#2b3a45;--acc:#6ea4f5;--accbg:#1c2f47;--ok:#5fd09a;--okbg:#17352a;--warn:#f0bd5a;--warnbg:#3a2e12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f171d;--card:#17232c;--ink:#e6edf2;--mute:#97a8b4;--line:#2b3a45;--acc:#6ea4f5;--accbg:#1c2f47;--ok:#5fd09a;--okbg:#17352a;--warn:#f0bd5a;--warnbg:#3a2e12;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:0}h2{font-size:18px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+.demo{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px;font-size:13px;color:var(--mute)}
+.demo button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;border-radius:6px;cursor:pointer}
+.demo button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.b{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:500;background:var(--accbg);color:var(--acc)}
+.b.ok{background:var(--okbg);color:var(--ok)}.b.warn{background:var(--warnbg);color:var(--warn)}.b.gray{background:var(--bg);color:var(--mute)}
+.btn{font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:6px;padding:11px 18px;text-decoration:none;display:inline-block;cursor:pointer}
+.btn[aria-disabled=true]{background:var(--line);color:var(--mute);pointer-events:none}
+.sub{color:var(--mute);font-size:13px;margin-top:6px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.steps li{border-top:4px solid var(--line);padding-top:8px;font-size:13px;color:var(--mute)}
+.steps li.done{border-color:var(--ok);color:var(--ink)}.steps li.cur{border-color:var(--acc);color:var(--ink);font-weight:600}
+.steps small{display:block;font-weight:400;color:var(--mute)}
+.now{background:var(--accbg);border-radius:6px;padding:12px 14px;margin-top:14px}
+.now.act{background:var(--warnbg)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.item{display:grid;grid-template-columns:28px 1fr 190px;gap:6px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.n{color:var(--mute);font-weight:600}
+.cl{font-size:13px;color:var(--mute)}
+.sp{font-weight:500;overflow-wrap:anywhere}.sku{font-size:12px;color:var(--mute)}
+.pr{text-align:right;font-variant-numeric:tabular-nums}.pr strong{display:block;font-size:16px}
+.item.pend{background:repeating-linear-gradient(135deg,transparent 0 10px,var(--warnbg) 10px 11px);margin:0 -18px;padding:14px 18px}
+.tot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;border-top:2px solid var(--ink);padding-top:12px;margin-top:4px}
+.tot strong{font-size:24px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.steps li{border-top:0;border-left:4px solid var(--line);padding:0 0 0 10px}
+.item{grid-template-columns:24px 1fr}.pr{grid-column:2;text-align:left;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pr strong{display:inline}
+.item.pend{margin:0 -18px}h1{font-size:22px}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
